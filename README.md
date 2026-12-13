@@ -2,6 +2,8 @@
 
 My personal site: projects, research, experience and a contact form.
 
+Live at **https://moucham.vercel.app**
+
 Built with Next.js 16, React 19, Tailwind CSS 4 and Motion. The hero portrait is
 drawn on a canvas as dots sampled from a photo, and the contact form sends mail
 through a server action and the Resend API.
@@ -27,4 +29,4 @@ All text lives in `src/content/site.ts`. Replace `public/portrait.jpg` to change
 | `RESEND_API_KEY` | For the contact form | Sends form messages by email |
 | `CONTACT_TO_EMAIL` | No | Where messages go (defaults to the email in `site.ts`) |
 | `CONTACT_FROM_EMAIL` | No | Sender on a domain verified in Resend |
-| `NEXT_PUBLIC_SITE_URL` | No | Public URL, once you use a custom domain |
+| `NEXT_PUBLIC_SITE_URL` | No | Public URL (defaults to https://moucham.vercel.app on Vercel) |

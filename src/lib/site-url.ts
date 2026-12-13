@@ -1,7 +1,7 @@
-// The public address of the site. Set NEXT_PUBLIC_SITE_URL once you have a
-// custom domain; on Vercel the production URL is filled in automatically.
+// The public address of the site, used for the sitemap, robots file and the
+// link preview card. NEXT_PUBLIC_SITE_URL overrides it (for a custom domain).
+const productionUrl = "https://moucham.vercel.app";
+
 export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3000");
+  (process.env.VERCEL ? productionUrl : "http://localhost:3000");
