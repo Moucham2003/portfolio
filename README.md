@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Moucham Bhattacharya, portfolio
 
-## Getting Started
+My personal site: projects, research, experience and a contact form.
 
-First, run the development server:
+Built with Next.js 16, React 19, Tailwind CSS 4 and Motion. The hero portrait is
+drawn on a canvas as dots sampled from a photo, and the contact form sends mail
+through a server action and the Resend API.
+
+## Run locally
 
 ```bash
+npm install
+cp .env.example .env.local   # add your RESEND_API_KEY
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All text lives in `src/content/site.ts`. Replace `public/portrait.jpg` to change the portrait.
 
-## Learn More
+## Environment variables
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Name | Required | Purpose |
+| --- | --- | --- |
+| `RESEND_API_KEY` | For the contact form | Sends form messages by email |
+| `CONTACT_TO_EMAIL` | No | Where messages go (defaults to the email in `site.ts`) |
+| `CONTACT_FROM_EMAIL` | No | Sender on a domain verified in Resend |
+| `NEXT_PUBLIC_SITE_URL` | No | Public URL, once you use a custom domain |

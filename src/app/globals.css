@@ -1,26 +1,270 @@
 @import "tailwindcss";
 
+/*
+  Style: a white rounded card sitting on a blue gradient frame. Bold two-tone
+  sans headlines (black line, grey line), white pills with a hard black border
+  and offset shadow, a blue pill for the main action, a stippled portrait,
+  faint monospace snippets and a handwritten note in blue.
+*/
+@theme {
+  --color-frame-from: #1637f0;
+  --color-frame-to: #4a6bff;
+  --color-ink: #ffffff;
+  --color-ink-raised: #f4f5f8;
+  --color-ink-sunk: #f7f8fa;
+  --color-line: #e3e4ea;
+  --color-line-strong: #111111;
+  --color-text: #111111;
+  --color-text-muted: #6b6b70;
+  --color-text-dim: #a3a4ab;
+  --color-electric: #1f3dff;
+  --color-electric-hover: #1631e0;
+  --color-sky: #1f3dff;
+
+  --font-display: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-hand: var(--font-caveat), "Comic Sans MS", cursive;
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(180deg, var(--color-frame-from), var(--color-frame-to)) fixed;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.55;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-electric);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-electric);
+  outline-offset: 3px;
+}
+
+section[id] {
+  scroll-margin-top: 6rem;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a,
+button {
+  touch-action: manipulation;
+}
+
+/* Component classes live in the components layer so Tailwind utilities
+   (md:hidden, size-11, ...) can still override them. */
+@layer components {
+/* Headlines: bold, tight, black with a grey second voice. */
+.display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+  color: var(--color-text);
+}
+
+.display em {
+  font-style: normal;
+  color: var(--color-text);
+}
+
+.display-muted {
+  color: #8a8a8f;
+}
+
+/* White pill with a hard border and offset shadow. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1.5px solid #111;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 3px 0 #111;
+}
+
+/* Main action: blue pill. */
+.btn {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0 1.6rem;
+  border: 1.5px solid #111;
+  border-radius: 9999px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #fff;
+  background: linear-gradient(180deg, #3d5bff, var(--color-electric));
+  box-shadow: 0 3px 0 #111;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+  cursor: pointer;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 #111;
+}
+
+.btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #111;
+}
+
+.btn-ghost {
+  color: var(--color-text);
+  background: #fff;
+}
+
+/* Slash tags: /like this */
+.slash-tag {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.slash-tag::before {
+  content: "/";
+  color: var(--color-electric);
+}
+}
+
+/* Hero lines rise out of their own masks once, on load. */
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.85) rotate(-4deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes wave {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0);
+  }
+  10%,
+  30% {
+    transform: rotate(16deg);
+  }
+  20%,
+  40% {
+    transform: rotate(-8deg);
+  }
+}
+
+.rise-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.rise-line > span {
+  display: block;
+  animation: rise 900ms var(--ease-out-quart) both;
+}
+
+.fade-in {
+  animation: fade 800ms ease-out both;
+}
+
+.drift {
+  animation: drift 6s ease-in-out infinite;
+}
+
+.pop-in {
+  animation: pop 600ms var(--ease-out-quart) both;
+}
+
+.wave {
+  transform-origin: 70% 80%;
+  animation: wave 2.4s ease-in-out 1.6s 2;
+}
+
+.caret {
+  display: inline-block;
+  width: 0.6ch;
+  height: 1.1em;
+  translate: 0 0.2em;
+  background: #7d95ff;
+  animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rise-line > span,
+  .fade-in,
+  .drift,
+  .pop-in,
+  .wave,
+  .caret {
+    animation: none;
+  }
 }
